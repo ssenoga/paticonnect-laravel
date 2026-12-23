@@ -4,11 +4,10 @@ This Laravel client sends one approved WhatsApp utility update per business even
 
 ## Installation
 
-Use a separate workspace, sender and API key in each Laravel system. Install the stable 1.x release directly from GitHub. Commit your application’s Composer lock file and review updates before deploying. Run these commands from the Laravel root with PHP 8.2+, Laravel 11–13 and Composer.
+Use a separate workspace, sender and API key in each Laravel system. Install [paticonnect/laravel](https://packagist.org/packages/paticonnect/laravel) from Packagist. Commit your application’s Composer lock file and review updates before deploying. Run this command from the Laravel root with PHP 8.2+, Laravel 11–13 and Composer.
 
 ```sh
-composer config repositories.paticonnect vcs https://github.com/ssenoga/paticonnect-laravel
-composer require 'paticonnect/laravel:^1.0'
+composer require paticonnect/laravel
 ```
 
 Laravel discovers the provider. Configure these variables on the server, keep the key secret and refresh cached configuration and queue workers after changes. Replace all example values. The channel is a PatiConnect UUID.
