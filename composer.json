@@ -1,7 +1,7 @@
 {
     "name": "paticonnect/laravel",
     "description": "Send managed WhatsApp updates through PatiConnect",
-    "license": "proprietary",
+    "license": "MIT",
     "require": {
         "php": "^8.2",
         "illuminate/http": "^11.0 || ^12.0 || ^13.0",

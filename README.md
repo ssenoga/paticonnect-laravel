@@ -30,6 +30,33 @@ The rate is illustrative. Use the exact managed agreement rate. Sandbox controls
 - Use an approved body-only UTILITY template with up to 12 consecutive numbered text fields. Pass the values as strings in field order.
 - Choose a unique key per event within the workspace. Use 1–120 letters, digits or any of `:`, `_`, `.` and `-`. Reusing a key with changed details returns HTTP 409.
 
+## Quick start
+
+In your Laravel app, send an order update using an approved `order_ready` template with one field for the order number. Replace the example phone number with a consenting test recipient and use a unique order ID. **Sandbox mode can send a real message.**
+
+```php
+use PatiConnect\Laravel\PatiConnect;
+
+$client = app(PatiConnect::class);
+$orderId = 42;
+
+$receipt = $client->notify(
+    to: '+12025550123',
+    template: 'order_ready',
+    parameters: [(string) $orderId],
+    idempotencyKey: "order:$orderId:ready",
+);
+
+$notificationId = $receipt['id']; // Save this with the order.
+$status = $receipt['status'];      // QUEUED means accepted for processing.
+```
+
+Later, use the saved ID to check delivery without sending again.
+
+```php
+$status = $client->status($notificationId)['status'];
+```
+
 ## Sending
 
 Inject `PatiConnect\Laravel\PatiConnect` into the queued job's `handle` method as `$client`. Dispatch after the business transaction commits. Use an immutable event snapshot and recheck that the order is ready or that the appointment still exists at the scheduled time. Use the approved template name, language and field order from the client's own account.
@@ -48,3 +75,7 @@ Store the returned ID with the event. Poll `$client->status($receipt['id'])` wit
 ## Testing
 
 Run `composer install` and `php tests/client.php` from the package root. The test uses fake HTTP responses and blocks unexpected requests. No API credentials are needed.
+
+## License
+
+[MIT](LICENSE)
