@@ -10,7 +10,9 @@ Use a separate workspace, sender and API key in each Laravel system. Install [pa
 composer require paticonnect/laravel
 ```
 
-Laravel discovers the provider. Configure these variables on the server, keep the key secret and refresh cached configuration and queue workers after changes. Replace all example values. The channel is a PatiConnect UUID.
+## Environment variables
+
+Laravel discovers the provider automatically. Add these settings to your Laravel application's server environment or local `.env` file. Replace the sample values and keep the file out of version control.
 
 ```dotenv
 PATICONNECT_BASE=https://your-host.example/api/v1
@@ -20,7 +22,19 @@ PATICONNECT_UNIT_PRICE_UGX=250
 PATICONNECT_SANDBOX=true
 ```
 
-The rate is illustrative. Use the exact managed agreement rate. Sandbox controls billing only. A configured sender can deliver real WhatsApp messages. Test with mocked HTTP first.
+The first four variables are required and have no defaults. The client validates them when Laravel resolves it, even for a delivery status lookup.
+
+| Variable | What to set |
+| --- | --- |
+| `PATICONNECT_BASE` | Ask your workspace owner for the API host. Use its HTTPS URL ending in `/api/v1`. The client adds `/developer/notifications` and sends your key to this host, so verify the address before use. |
+| `PATICONNECT_KEY` | In **Developers → API keys**, create a dedicated workspace key with the `notifications.send` permission. Copy the full secret, including the `pc_` prefix and all 64 lowercase hexadecimal characters. Keep it on the server. |
+| `PATICONNECT_CHANNEL` | Ask your workspace owner for the PatiConnect channel UUID of the registered WhatsApp sender in the same workspace as the key. Use the channel ID here. A phone number or Meta phone number ID will fail validation. |
+| `PATICONNECT_UNIT_PRICE_UGX` | Enter the exact price per notification from your managed agreement in whole Ugandan shillings. Use digits only, from 1 to 5,000,000. The example `250` is illustrative. |
+| `PATICONNECT_SANDBOX` | Optional. Defaults to `true` for sandbox billing. Set to `false` for live billing. Use unquoted `true` or `false` so Laravel reads a boolean. |
+
+**Sandbox billing still allows real WhatsApp delivery.** Use mocked HTTP to test without contacting anyone.
+
+After changing these values, rebuild cached configuration with `php artisan config:cache` if your deployment uses it. Restart any queue workers with `php artisan queue:restart` so they load the new settings.
 
 ## Before sending
 
