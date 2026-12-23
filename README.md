@@ -4,10 +4,10 @@ This Laravel client sends one approved WhatsApp utility update per business even
 
 ## Installation
 
-Use a separate workspace, sender and API key in each Laravel system. Composer needs read access to the Laravel client repository. Run these commands from the Laravel root with PHP 8.2+, Laravel 11–13 and Composer.
+Use a separate workspace, sender and API key in each Laravel system. Until a stable release is available, this installs the development branch from GitHub. Commit your application’s Composer lock file and review updates before deploying. Run these commands from the Laravel root with PHP 8.2+, Laravel 11–13 and Composer.
 
 ```sh
-composer config repositories.paticonnect git git@github.com:ssenoga/paticonnect-laravel.git
+composer config repositories.paticonnect vcs https://github.com/ssenoga/paticonnect-laravel
 composer require 'paticonnect/laravel:dev-main'
 ```
 
@@ -75,6 +75,10 @@ Store the returned ID with the event. Poll `$client->status($receipt['id'])` wit
 ## Testing
 
 Run `composer install` and `php tests/client.php` from the package root. The test uses fake HTTP responses and blocks unexpected requests. No API credentials are needed.
+
+## Security
+
+[Report vulnerabilities privately and review configuration guidance](SECURITY.md).
 
 ## License
 
